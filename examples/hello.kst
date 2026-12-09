@@ -1,0 +1,9 @@
+# The classic first program, Koronuscript style.
+print("Hello, World!")
+
+# If the text between the parentheses parses as an expression,
+# it is evaluated and its value is printed.
+print(2 + 3)
+
+# If it does not parse as an expression, the text is printed as-is.
+print(hello world)

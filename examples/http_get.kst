@@ -1,0 +1,12 @@
+# HTTP client example. Requires an internet connection,
+# so it is NOT part of the automated test suite.
+import http
+import json
+import string
+
+resp >> r = http.get("https://httpbin.org/get")
+print(r.status)    # 200
+
+# Parse the JSON body and pull one field out:
+data >> body = json.parse(r.body)
+print(json.stringify(data.headers))

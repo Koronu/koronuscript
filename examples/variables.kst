@@ -1,0 +1,23 @@
+# Variables are declared with a custom keyword that YOU pick:
+#
+#     keyword >> name = value
+#
+# The keyword - not the name - is how you refer to the variable afterwards.
+# Each keyword may only be used once per program.
+num >> pi = 3.14
+lang >> name = "Koronuscript"
+flag >> is_fun = true
+
+print(num)      # 3.14
+print(lang)     # Koronuscript
+print(flag)     # true
+
+# Re-assign through the same keyword; compound operators work too.
+# (Floats follow IEEE 754, so 3.14 + 1 is not exactly 4.14.)
+num += 1
+print(num)      # 4.140000000000001
+
+# Declare several variables at once with a block:
+box >> settings = { width: 80, height: 24 }
+print(box.width)    # 80
+print(box["height"])    # 24

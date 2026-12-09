@@ -1,0 +1,16 @@
+# Dicts map string keys to values. Literal keys are bare identifiers;
+# use quotes in an index expression when the key is not an identifier.
+import json
+
+user >> profile = { name: "Koronu", visits: 42 }
+
+print(user.name)         # Koronu
+print(user["visits"])    # 42
+
+# Mutate through the keyword, with dot or index syntax:
+user.visits = 43
+user["active"] = true
+print(user.name + " visited " + str(user.visits) + " times")   # Koronu visited 43 times
+
+# Convert to JSON text (key order is not deterministic):
+# json.stringify(user)  ->  {"name": "Koronu", "visits": 43, ...}

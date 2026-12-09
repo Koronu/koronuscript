@@ -1,0 +1,9 @@
+Koronuscript
+KORONUSCRIPT
+6
+  Helloscript  
+true
+[a, b, c]
+x-y-z
+ababab
+k

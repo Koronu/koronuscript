@@ -1,0 +1,15 @@
+# The string module works on text values.
+# Remember: refer to variables by their KEYWORD (here: s).
+import string
+
+s >> text = "  Koronuscript  "
+
+print(string.trim(s))                 # Koronuscript
+print(string.upper(string.trim(s)))   # KORONUSCRIPT
+print(string.len("koronu"))           # 6
+print(string.replace(s, "Koronu", "Hello"))   #   Helloscript
+print(string.contains(s, "script"))   # true
+print(string.split("a,b,c", ","))     # [a, b, c]
+print(string.join(["x", "y", "z"], "-"))      # x-y-z
+print(string.repeat("ab", 3))         # ababab
+print(string.char_at("koronu", 0))    # k

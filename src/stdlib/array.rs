@@ -131,6 +131,27 @@ pub fn register(m: &mut HashMap<String, (Vec<String>, NativeFunc)>) {
                 strs.sort();
                 Ok(Value::Array(strs.into_iter().map(Value::String).collect()))
             } else if first_is_int || first_is_float {
+                // Pure-integer arrays sort as i64 to preserve precision
+                // (an f64 round-trip corrupts integers beyond 2^53).
+                if first_is_int {
+                    let mut all_int = true;
+                    let mut ints: Vec<i64> = Vec::with_capacity(a.len());
+                    for v in &a {
+                        match v {
+                            Value::Integer(i) => ints.push(*i),
+                            _ => {
+                                all_int = false;
+                                break;
+                            }
+                        }
+                    }
+                    if all_int {
+                        ints.sort();
+                        return Ok(Value::Array(
+                            ints.into_iter().map(Value::Integer).collect(),
+                        ));
+                    }
+                }
                 let mut nums: Vec<f64> = Vec::new();
                 for v in &a {
                     match v {

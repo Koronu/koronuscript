@@ -1,0 +1,10 @@
+# 'ask' prints a prompt and reads one line from stdin.
+# The input is auto-typed: integer, float, or string.
+name >> who = ask(what is your name)
+age >> years = ask(how old are you)
+
+# Raw print text interpolates any word that matches a variable keyword:
+print(hello name)
+
+# Values can be used in expressions:
+print(next year you will be age)

@@ -47,6 +47,13 @@ impl<'a, R: Runtime> EvalContext<'a, R> {
                 index_value(&t, &i, *line, *column)
             }
             Expr::Dot { target, key, line, column } => {
+                // Qualified variable access from imported modules (e.g. math.pi).
+                if let Expr::Variable(n) = &**target {
+                    let qualified = format!("{}.{}", n, key);
+                    if self.env.contains(&qualified) {
+                        return Ok(self.env.get(&qualified).cloned().unwrap_or(Value::Null));
+                    }
+                }
                 let t = self.eval(target)?;
                 match t {
                     Value::Dict(d) => Ok(d.get(key).cloned().unwrap_or(Value::Null)),

@@ -44,6 +44,10 @@ pub fn run() -> Result<(), KoronuError> {
 
 fn cmd_run(path: PathBuf) -> Result<(), KoronuError> {
     let src = SourceFile::load(&path)?;
+    let lib_base = path
+        .canonicalize()
+        .ok()
+        .and_then(|p| p.parent().map(|d| d.to_path_buf()));
 
     let lex_result = lexer::tokenize(&src.content);
     if !lex_result.errors.is_empty() {
@@ -60,6 +64,9 @@ fn cmd_run(path: PathBuf) -> Result<(), KoronuError> {
         .ok_or_else(|| KoronuError::Runtime("no program produced".to_string()))?;
 
     let mut interp = Interpreter::new(StdRuntime);
+    if let Some(base) = lib_base {
+        interp = interp.with_lib_base(base);
+    }
     interp.run(program)?;
     Ok(())
 }

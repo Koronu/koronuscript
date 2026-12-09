@@ -2,7 +2,7 @@ use std::collections::HashSet;
 
 use crate::ast::{Expr, Node, Program};
 use crate::error::KoronuError;
-use crate::lexer::{Token, TokenKind};
+use crate::lexer::{Position, Token, TokenKind};
 
 use super::expr::ExprParser;
 
@@ -81,7 +81,19 @@ impl<'a> Parser<'a> {
                     self.advance();
                     break;
                 }
-                Some(TokenKind::Eof) | None => break,
+                Some(TokenKind::Eof) | None => {
+                    let pos = self
+                        .tokens
+                        .last()
+                        .map(|t| t.position)
+                        .unwrap_or(Position { line: 1, column: 1 });
+                    self.errors.push(KoronuError::Parse {
+                        line: pos.line,
+                        column: pos.column,
+                        message: "unterminated block: expected '}'".to_string(),
+                    });
+                    break;
+                }
                 _ => {
                     if let Some(n) = self.parse_statement() {
                         nodes.push(n);

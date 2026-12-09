@@ -2,6 +2,7 @@ pub mod env;
 pub mod eval;
 
 use std::collections::HashMap;
+use std::path::PathBuf;
 
 use crate::ast::{Node, Program};
 use crate::error::KoronuError;
@@ -15,6 +16,8 @@ pub struct Interpreter<R: Runtime> {
     env: Environment,
     funcs: HashMap<String, FuncDef>,
     natives: HashMap<String, (Vec<String>, NativeFunc)>,
+    /// Directory of the script being run; used to resolve `import` libs.
+    lib_base: Option<PathBuf>,
 }
 
 impl<R: Runtime> Interpreter<R> {
@@ -24,7 +27,15 @@ impl<R: Runtime> Interpreter<R> {
             env: Environment::new(),
             funcs: HashMap::new(),
             natives: crate::stdlib::all_natives(),
+            lib_base: None,
         }
+    }
+
+    /// Point the interpreter at the running script's directory so that
+    /// `import` resolves libraries relative to the script, not only the CWD.
+    pub fn with_lib_base(mut self, base: PathBuf) -> Self {
+        self.lib_base = Some(base);
+        self
     }
 
     pub fn run(&mut self, program: Program) -> Result<(), KoronuError> {
@@ -294,7 +305,6 @@ impl<R: Runtime> Interpreter<R> {
                         "for loop step cannot be zero".to_string(),
                     ));
                 }
-                let _outer_before = self.env.keys_snapshot();
                 let had_outer = self.env.contains(&keyword);
                 let outer_val = self.env.get(&keyword).cloned();
                 let mut i = start_i;
@@ -373,7 +383,11 @@ impl<R: Runtime> Interpreter<R> {
 
     fn import_module(&mut self, module: &str, line: usize, column: usize) -> Result<(), KoronuError> {
         let _ = (line, column);
-        let src = crate::source::SourceFile::load_lib(module).map_err(|e| {
+        let src = crate::source::SourceFile::load_lib(
+            module,
+            self.lib_base.as_deref(),
+        )
+        .map_err(|e| {
             KoronuError::Library {
                 module: module.to_string(),
                 message: match e {
@@ -416,10 +430,7 @@ impl<R: Runtime> Interpreter<R> {
             match node {
                 Node::FuncDecl { keyword, params, body, .. } => {
                     let fq_kw = format!("{}.{}", module, keyword);
-                    self.funcs.insert(fq_kw.clone(), (params.clone(), body.clone()));
-                    if keyword != keyword {
-                    }
-                    let _ = fq_kw;
+                    self.funcs.insert(fq_kw, (params.clone(), body.clone()));
                 }
                 Node::NativeDecl { keyword, params, .. } => {
                     let fq = format!("{}.{}", module, keyword);

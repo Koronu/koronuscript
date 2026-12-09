@@ -1,0 +1,14 @@
+# The math module mixes native functions with functions
+# written in Koronuscript itself (see lib/math.kst).
+import math
+
+print(math.pi)           # 3.141592653589793
+print(math.sqrt(144))    # 12.0
+print(math.floor(3.7))   # 3.0
+print(math.ceil(3.2))    # 4.0
+print(math.pow(2, 10))   # 1024.0
+print(math.abs(-8))      # 8
+
+# add / sub / mul / div / min / max are plain Koronuscript functions:
+print(math.add(20, 22))  # 42
+print(math.max(3, 9))    # 9

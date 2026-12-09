@@ -1,0 +1,25 @@
+# Functions are declared with 'func >>' and return a value with 'return'.
+func >> square(x) {
+    return x * x
+}
+
+# Recursion works; the call depth limit is 256.
+func >> fib(n) {
+    if n < 2 {
+        return n
+    }
+    return fib(n - 1) + fib(n - 2)
+}
+
+print(square(7))    # 49
+print(fib(10))      # 55
+
+# A function body runs on a snapshot of the environment:
+# it sees global variables, but assignments do not survive the call.
+num >> counter = 0
+func >> bump() {
+    num = num + 1    # refer to globals by their keyword
+    return num
+}
+print(bump())       # 1
+print(num)          # 0  <- the global is untouched
