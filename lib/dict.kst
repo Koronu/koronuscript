@@ -1,0 +1,8 @@
+native >> keys(d)
+native >> values(d)
+native >> has(d, k)
+native >> get(d, k, default)
+native >> set(d, k, v)
+native >> remove(d, k)
+native >> len(d)
+native >> clear()

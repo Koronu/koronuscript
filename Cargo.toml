@@ -1,0 +1,30 @@
+[package]
+name = "koronu"
+version = "1.0.0"
+edition = "2021"
+description = "Koronuscript Language - A simple scripting language"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/Koronu/koronuscript"
+authors = ["Koronu Team"]
+
+[[bin]]
+name = "koronu"
+path = "src/main.rs"
+
+[lib]
+name = "koronuscript"
+path = "src/lib.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+thiserror = "1.0"
+anyhow = "1.0"
+owo-colors = "4.0"
+rand = "0.8"
+ureq = "2.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+panic = "abort"

@@ -1,0 +1,5 @@
+native >> int(min, max)
+native >> float()
+native >> bool()
+native >> choice(arr)
+native >> shuffle(arr)

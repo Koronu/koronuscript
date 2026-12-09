@@ -1,0 +1,4 @@
+native >> get(url)
+native >> post(url, body)
+native >> put(url, body)
+native >> delete(url)

@@ -1,0 +1,7 @@
+native >> now()
+native >> year(ts)
+native >> month(ts)
+native >> day(ts)
+native >> hour(ts)
+native >> minute(ts)
+native >> second(ts)
